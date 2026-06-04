@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roshan — Typography System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700&family=Noto+Naskh+Arabic:wght@400&family=Source+Code+Pro:wght@400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-body: #1E2A3A;
+            --color-secondary: #5A6B7C;
+            --color-accent: #2C7A5E;
+            --color-bg: #FAF9F8;
+            --color-error: #D97706;
+            --color-success: #2C7A5E;
+            --color-companion: #D97706;
+            --color-companion-teal: #3D8B7E;
+            --color-card-bg: #FFFFFF;
+            --color-border: #E5E2DF;
+            --color-underline-arabic: #1E2A3A;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --shadow-sm: 0 1px 3px rgba(30, 42, 58, 0.06);
+            --shadow-md: 0 4px 16px rgba(30, 42, 58, 0.08);
+            --shadow-lg: 0 8px 32px rgba(30, 42, 58, 0.10);
+            --grid-unit: 8px;
+            --font-english: 'Noto Sans', sans-serif;
+            --font-arabic: 'Noto Naskh Arabic', serif;
+            --font-mono: 'Source Code Pro', monospace;
+            --font-current: var(--font-english);
+            --ls-d1: -0.02em;
+            --ls-d2: -0.01em;
+            --ls-h1: -0.01em;
+            --ls-h2: 0;
+            --ls-h3: 0;
+            --ls-body-l: 0;
+            --ls-body: 0.01em;
+            --ls-body-s: 0.01em;
+            --ls-caption: 0.02em;
+            --ls-small: 0.02em;
+            --ls-mono: 0;
+            --lh-rtl-body: 1.6;
+            --lh-rtl-heading: 1.35;
+            transition: font-family 0.25s ease;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            font-size: 100%;
+            scroll-behavior: smooth;
+            background: var(--color-bg);
+        }
+
+        body {
+            font-family: var(--font-current);
+            color: var(--color-body);
+            background: var(--color-bg);
+            line-height: 1.5;
+            letter-spacing: 0.01em;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            transition: font-family 0.25s ease, direction 0.1s ease;
+            min-height: 100vh;
+        }
+
+        body.rtl {
+            direction: rtl;
+            text-align: right;
+            letter-spacing: 0;
+            --ls-d1: 0;
+            --ls-d2: 0;
+            --ls-h1: 0;
+            --ls-h2: 0;
+            --ls-h3: 0;
+            --ls-body-l: 0;
+            --ls-body: 0;
+            --ls-body-s: 0;
+            --ls-caption: 0;
+            --ls-small: 0;
+            --ls-mono: 0;
+            --font-current: var(--font-arabic);
+        }
+
+        body.rtl .ltr-num {
+            unicode-bidi: embed;
+            direction: ltr;
+            display: inline;
+        }
+
+        body.rtl blockquote {
+            border-left: none;
+            border-right: 4px solid var(--color-accent);
+            padding-left: 0;
+            padding-right: 16px;
+        }
+
+        body.rtl .section-heading::after {
+            left: auto;
+            right: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ── Typography Scale Classes (Desktop) ── */
+        .t-d1 {
+            font-size: 64px;
+            line-height: 1.2;
+            font-weight: 600;
+            letter-spacing: var(--ls-d1);
+        }
+        .t-d2 {
+            font-size: 48px;
+            line-height: 1.2;
+            font-weight: 600;
+            letter-spacing: var(--ls-d2);
+        }
+        .t-h1 {
+            font-size: 40px;
+            line-height: 1.25;
+            font-weight: 600;
+            letter-spacing: var(--ls-h1);
+        }
+        .t-h2 {
+            font-size: 32px;
+            line-height: 1.3;
+            font-weight: 600;
+            letter-spacing: var(--ls-h2);
+        }
+        .t-h3 {
+            font-size: 28px;
+            line-height: 1.35;
+            font-weight: 500;
+            letter-spacing: var(--ls-h3);
+        }
+        .t-body-l {
+            font-size: 20px;
+            line-height: 1.5;
+            font-weight: 400;
+            letter-spacing: var(--ls-body-l);
+        }
+        .t-body {
+            font-size: 18px;
+            line-height: 1.5;
+            font-weight: 400;
+            letter-spacing: var(--ls-body);
+        }
+        .t-body-s {
+            font-size: 16px;
+            line-height: 1.5;
+            font-weight: 400;
+            letter-spacing: var(--ls-body-s);
+        }
+        .t-caption {
+            font-size: 14px;
+            line-height: 1.4;
+            font-weight: 400;
+            letter-spacing: var(--ls-caption);
+        }
+        .t-small {
+            font-size: 12px;
+            line-height: 1.3;
+            font-weight: 400;
+            letter-spacing: var(--ls-small);
+        }
+        .t-mono {
+            font-family: var(--font-mono);
+            font-size: 16px;
+            line-height: 1.5;
+            font-weight: 400;
+            letter-spacing: var(--ls-mono);
+        }
+
+        body.rtl .t-body,
+        body.rtl .t-body-l,
+        body.rtl .t-body-s {
+            line-height: var(--lh-rtl-body);
+        }
+        body.rtl .t-h1,
+        body.rtl .t-h2,
+        body.rtl .t-h3 {
+            line-height: var(--lh-rtl-heading);
+        }
+        body.rtl .t-d1,
+        body.rtl .t-d2 {
+            line-height: 1.3;
+        }
+
+        /* Arabic: no bold */
+        body.rtl .t-d1,
+        body.rtl .t-d2,
+        body.rtl .t-h1,
+        body.rtl .t-h2,
+        body.rtl .t-h3 {
+            font-weight: 400;
+        }
+        body.rtl .t-d1,
+        body.rtl .t-d2 {
+            color: #0F1A26;
+        }
+        body.rtl .t-h1,
+        body.rtl .t-h2 {
+            color: #0F1A26;
+        }
+
+        @media (max-width: 768px) {
+            .t-d1 {
+                font-size: 48px;
+                line-height: 1.2;
+            }
+            .t-d2 {
+                font-size: 36px;
+                line-height: 1.2;
+            }
+            .t-h1 {
+                font-size: 32px;
+                line-height: 1.25;
+            }
+            .t-h2 {
+                font-size: 28px;
+                line-height: 1.3;
+            }
+            .t-h3 {
+                font-size: 24px;
+                line-height: 1.35;
+            }
+            .t-body-l {
+                font-size: 18px;
+                line-height: 1.5;
+            }
+            .t-body {
+                font-size: 16px;
+                line-height: 1.5;
+            }
+            .t-body-s {
+                font-size: 14px;
+                line-height: 1.5;
+            }
+            .t-caption {
+                font-size: 12px;
+                line-height: 1.4;
+            }
+            .t-small {
+                font-size: 11px;
+                line-height: 1.3;
+            }
+            .t-mono {
+                font-size: 14px;
+                line-height: 1.5;
+            }
+            body.rtl .t-body,
+            body.rtl .t-body-l,
+            body.rtl .t-body-s {
+                line-height: var(--lh-rtl-body);
+            }
+        }
+
+        /* ── Voice-specific styling ── */
+        .voice-call {
+            font-weight: 600;
+        }
+        .voice-hand {
+            font-weight: 600;
+        }
+        .voice-voice {
+            font-weight: 400;
+            color: var(--color-body);
+        }
+        .voice-companion {
+            font-weight: 400;
+            color: var(--color-companion);
+        }
+        .voice-herald {
+            font-weight: 600;
+            color: var(--color-success);
+        }
+        .voice-whisper {
+            font-weight: 400;
+            color: var(--color-secondary);
+        }
+        .voice-echo {
+            font-weight: 400;
+            color: var(--color-secondary);
+        }
+
+        body.rtl .voice-call,
+        body.rtl .voice-hand,
+        body.rtl .voice-herald {
+            font-weight: 400;
+        }
+        body.rtl .voice-herald {
+            font-size: 110%;
+            color: #1A5C42;
+            text-decoration: underline;
+            text-underline-offset: 0.2em;
+            text-decoration-color: var(--color-success);
+            text-decoration-thickness: 2px;
+        }
+        body.rtl .voice-companion {
+            color: #B85D04;
+        }
+        body.rtl .voice-call {
+            color: #0A1620;
+            text-decoration: underline;
+            text-underline-offset: 0.15em;
+            text-decoration-color: #0A1620;
+            text-decoration-thickness: 1.5px;
+        }
+        body.rtl .voice-hand {
+            color: #0A1620;
+        }
+
+        /* ── Layout ── */
+        .page-header {
+            padding: 16px 0;
+            border-bottom: 1px solid var(--color-border);
+            background: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+        }
+        .page-header .container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .brand {
+            font-family: var(--font-english);
+            font-weight: 700;
+            font-size: 22px;
+            color: var(--color-accent);
+            letter-spacing: -0.01em;
+            white-space: nowrap;
+        }
+        body.rtl .brand {
+            font-family: var(--font-arabic);
+            font-weight: 400;
+            font-size: 24px;
+            letter-spacing: 0;
+        }
+        .controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .control-group {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+            background: var(--color-bg);
+            border-radius: var(--radius-md);
+            padding: 4px;
+            border: 1px solid var(--color-border);
+        }
+        .control-label {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--color-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 0 8px;
+            white-space: nowrap;
+        }
+        .btn-pill {
+            border: none;
+            background: transparent;
+            padding: 7px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--color-body);
+            transition: all 0.18s ease;
+            white-space: nowrap;
+            font-family: inherit;
+            letter-spacing: 0.01em;
+            outline-offset: 2px;
+        }
+        .btn-pill:focus-visible {
+            outline: 2.5px solid var(--color-accent);
+            outline-offset: 2px;
+        }
+        .btn-pill:hover {
+            background: #e8e6e3;
+        }
+        .btn-pill.active {
+            background: var(--color-accent);
+            color: #fff;
+            font-weight: 600;
+        }
+        body.rtl .btn-pill {
+            letter-spacing: 0;
+            font-weight: 400;
+        }
+        body.rtl .btn-pill.active {
+            font-weight: 400;
+            background: #1A5C42;
+        }
+
+        main {
+            padding: 32px 0 64px;
+        }
+        section {
+            margin-bottom: 40px;
+        }
+        .section-heading {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--color-body);
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--color-border);
+            letter-spacing: -0.005em;
+        }
+        body.rtl .section-heading {
+            font-weight: 400;
+            letter-spacing: 0;
+            color: #0F1A26;
+        }
+
+        /* ── Hero ── */
+        .hero {
+            background: linear-gradient(175deg, #F4F2EF 0%, #FAF9F8 40%, #F7F5F2 100%);
+            border-radius: var(--radius-lg);
+            padding: 48px 40px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--color-border);
+            margin-bottom: 40px;
+        }
+        body.rtl .hero {
+            text-align: right;
+        }
+        .hero .platform-name {
+            color: var(--color-accent);
+            margin-bottom: 8px;
+        }
+        .hero .welcome-msg {
+            max-width: 780px;
+            margin: 0 auto;
+            color: var(--color-body);
+        }
+        body.rtl .hero .welcome-msg {
+            margin: 0 0 0 auto;
+        }
+        @media (max-width: 768px) {
+            .hero {
+                padding: 32px 20px;
+                border-radius: var(--radius-md);
+            }
+        }
+
+        /* ── Cards ── */
+        .card {
+            background: var(--color-card-bg);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: 28px 32px;
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow 0.2s ease;
+        }
+        .card:hover {
+            box-shadow: var(--shadow-md);
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .badge {
+            display: inline-block;
+            font-size: 12px;
+            line-height: 1.3;
+            font-weight: 500;
+            padding: 4px 10px;
+            border-radius: 20px;
+            letter-spacing: 0.02em;
+            background: #E8F0EC;
+            color: var(--color-accent);
+        }
+        body.rtl .badge {
+            letter-spacing: 0;
+            font-weight: 400;
+        }
+        .badge-echo {
+            font-size: 12px;
+            line-height: 1.3;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+            padding: 3px 8px;
+            border-radius: 12px;
+            background: #F0EDEA;
+            color: var(--color-secondary);
+        }
+        body.rtl .badge-echo {
+            letter-spacing: 0;
+        }
+
+        /* ── Preview Card ── */
+        .preview-card {
+            border: 2px dashed var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: 28px 32px;
+            background: #FDFCFB;
+            transition: all 0.3s ease;
+            min-height: 200px;
+            position: relative;
+        }
+        .preview-card .voice-indicator {
+            position: absolute;
+            top: -12px;
+            left: 24px;
+            background: var(--color-accent);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 12px;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+        body.rtl .preview-card .voice-indicator {
+            left: auto;
+            right: 24px;
+            letter-spacing: 0;
+            font-weight: 400;
+        }
+        .preview-card .master-paragraph {
+            transition: all 0.3s ease;
+            margin-bottom: 16px;
+        }
+        .preview-card .meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--color-border);
+        }
+        .btn-herald {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: var(--radius-sm);
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            background: #E8F5EF;
+            color: var(--color-success);
+            transition: all 0.18s ease;
+            outline-offset: 2px;
+        }
+        .btn-herald:focus-visible {
+            outline: 2.5px solid var(--color-accent);
+            outline-offset: 2px;
+        }
+        .btn-herald:hover {
+            background: #D0EBE0;
+        }
+        body.rtl .btn-herald {
+            font-weight: 400;
+            font-size: 105%;
+            text-decoration: underline;
+            text-underline-offset: 0.2em;
+            text-decoration-color: var(--color-success);
+            text-decoration-thickness: 2px;
+            background: #E0F0E9;
+            color: #1A5C42;
+        }
+        .companion-msg {
+            color: var(--color-companion);
+            font-style: normal;
+        }
+        body.rtl .companion-msg {
+            color: #B85D04;
+        }
+        .whisper-meta {
+            color: var(--color-secondary);
+        }
+
+        /* ── Scale Table ── */
+        .scale-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 12px;
+        }
+        .scale-card {
+            background: #fff;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            padding: 16px 18px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .scale-card .level-name {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--color-accent);
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+        }
+        body.rtl .scale-card .level-name {
+            font-weight: 400;
+            letter-spacing: 0;
+        }
+        .scale-card .voice-tag {
+            font-size: 11px;
+            color: var(--color-secondary);
+            letter-spacing: 0.03em;
+        }
+        body.rtl .scale-card .voice-tag {
+            letter-spacing: 0;
+        }
+        .scale-card .specs {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--color-body);
+            background: #F9F8F6;
+            border-radius: var(--radius-sm);
+            padding: 8px 10px;
+        }
+        .scale-card .sample {
+            padding: 6px 0;
+            border-top: 1px solid var(--color-border);
+            margin-top: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* ── Do's & Don'ts ── */
+        .dos-donts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        @media (max-width: 600px) {
+            .dos-donts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .do-card,
+        .dont-card {
+            border-radius: var(--radius-md);
+            padding: 20px 22px;
+            border: 2px solid;
+            box-shadow: var(--shadow-sm);
+        }
+        .do-card {
+            border-color: #C5E0D5;
+            background: #F6FAF8;
+        }
+        .dont-card {
+            border-color: #F0DCC8;
+            background: #FDF9F5;
+        }
+        .do-card h4 {
+            color: var(--color-accent);
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        .dont-card h4 {
+            color: #B85D04;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        body.rtl .do-card h4,
+        body.rtl .dont-card h4 {
+            font-weight: 400;
+        }
+        .do-card ul,
+        .dont-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        .do-card li,
+        .dont-card li {
+            margin-bottom: 8px;
+            font-size: 15px;
+            line-height: 1.5;
+            padding-left: 20px;
+            position: relative;
+        }
+        .do-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--color-accent);
+            font-weight: 700;
+        }
+        .dont-card li::before {
+            content: '✗';
+            position: absolute;
+            left: 0;
+            color: #B85D04;
+            font-weight: 700;
+        }
+        body.rtl .do-card li,
+        body.rtl .dont-card li {
+            padding-left: 0;
+            padding-right: 20px;
+        }
+        body.rtl .do-card li::before {
+            left: auto;
+            right: 0;
+        }
+        body.rtl .dont-card li::before {
+            left: auto;
+            right: 0;
+        }
+
+        /* ── Blockquote ── */
+        blockquote {
+            border-left: 4px solid var(--color-accent);
+            padding: 16px;
+            margin: 16px 0;
+            background: #F9F8F6;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            font-style: normal;
+            color: #3A4A5A;
+        }
+        body.rtl blockquote {
+            border-left: none;
+            border-right: 4px solid var(--color-accent);
+            border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+            padding: 16px;
+            padding-left: 16px;
+            padding-right: 16px;
+        }
+
+        /* ── Focus indicators ── */
+        :focus-visible {
+            outline: 2.5px solid var(--color-accent);
+            outline-offset: 2px;
+            border-radius: 2px;
+        }
+
+        /* ── Utility ── */
+        .text-secondary {
+            color: var(--color-secondary);
+        }
+        .text-accent {
+            color: var(--color-accent);
+        }
+        .text-error {
+            color: var(--color-error);
+        }
+        .mt-8 {
+            margin-top: 8px;
+        }
+        .mt-16 {
+            margin-top: 16px;
+        }
+        .mt-32 {
+            margin-top: 32px;
+        }
+        .mb-8 {
+            margin-bottom: 8px;
+        }
+        .mb-16 {
+            margin-bottom: 16px;
+        }
+        .gap-8 {
+            gap: 8px;
+        }
+        .flex-wrap {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 16px;
+            }
+            .card {
+                padding: 20px 18px;
+            }
+            .preview-card {
+                padding: 20px 18px;
+            }
+            .page-header .container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            body.rtl .page-header .container {
+                align-items: flex-end;
+            }
+            .controls-row {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            body.rtl .controls-row {
+                justify-content: flex-end;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="page-header">
+        <div class="container">
+            <span class="brand" id="brandName">Roshan</span>
+            <div class="controls-row">
+                <div class="control-group" role="group" aria-label="Language selector">
+                    <span class="control-label">Lang</span>
+                    <button class="btn-pill active" data-lang="english" aria-pressed="true">English</button>
+                    <button class="btn-pill" data-lang="dari" aria-pressed="false">دری</button>
+                    <button class="btn-pill" data-lang="pashto" aria-pressed="false">پښتو</button>
+                </div>
+                <div class="control-group" role="group" aria-label="Voice selector">
+                    <span class="control-label">Voice</span>
+                    <button class="btn-pill" data-voice="call" aria-pressed="false">Call</button>
+                    <button class="btn-pill" data-voice="hand" aria-pressed="false">Hand</button>
+                    <button class="btn-pill active" data-voice="voice" aria-pressed="true">Voice</button>
+                    <button class="btn-pill" data-voice="companion" aria-pressed="false">Companion</button>
+                    <button class="btn-pill" data-voice="herald" aria-pressed="false">Herald</button>
+                    <button class="btn-pill" data-voice="whisper" aria-pressed="false">Whisper</button>
+                    <button class="btn-pill" data-voice="echo" aria-pressed="false">Echo</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Hero: The Call -->
+        <section class="hero" aria-labelledby="hero-heading">
+            <p class="t-d1 platform-name" id="platformTitle">Roshan</p>
+            <p class="t-d2 welcome-msg voice-call" id="welcomeMessage">You are here. That is the hardest part. Whatever your situation — whether you have a teacher or not, internet or not, money or not — Roshan is your tutor now. Ask anything. We will stay as long as you need.</p>
+        </section>
+
+        <!-- Live Preview Area -->
+        <section aria-labelledby="preview-heading">
+            <h2 class="section-heading" id="preview-heading">Live Preview</h2>
+            <div class="preview-card" id="previewCard">
+                <span class="voice-indicator" id="voiceIndicator">The Voice</span>
+                <p class="t-body master-paragraph voice-voice" id="masterParagraph" lang="en">You asked: why does a plant need sunlight? Imagine a hungry child who cannot cook without fire. The plant is that child. Sunlight is the fire. Without it, the plant cannot make its own food. That process is called photosynthesis. Do you want me to show you a drawing?</p>
+                <div class="meta-row">
+                    <button class="btn-herald voice-herald t-body-l" id="heraldButton">You have completed <span class="ltr-num">5</span> lessons. Well done.</button>
+                    <span class="companion-msg t-body" id="companionMsg">That answer is not correct. Here is why — and you can try again.</span>
+                    <span class="whisper-meta t-caption voice-whisper" id="whisperMeta">Last updated <span class="ltr-num">2</span> min ago</span>
+                    <span class="badge-echo voice-echo" id="echoBadge">Beta</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Typography Scale Table -->
+        <section class="mt-32" aria-labelledby="scale-heading">
+            <h2 class="section-heading" id="scale-heading">Typography Scale</h2>
+            <div class="scale-grid" id="scaleGrid">
+            </div>
+        </section>
+
+        <!-- Do's and Don'ts -->
+        <section class="mt-32" aria-labelledby="dosdonts-heading">
+            <h2 class="section-heading" id="dosdonts-heading">Do's &amp; Don'ts</h2>
+            <div class="dos-donts-grid">
+                <div class="do-card">
+                    <h4>✅ Do</h4>
+                    <ul>
+                        <li>Use minimum <strong>12px</strong> font size for all text</li>
+                        <li>Use <strong>color or underline</strong> for emphasis in Dari/Pashto</li>
+                        <li>Keep <strong>numbers LTR</strong> inside RTL text</li>
+                        <li>Maintain proper <strong>line-height</strong> for readability</li>
+                        <li>Use <strong>8px grid</strong> for consistent spacing</li>
+                    </ul>
+                </div>
+                <div class="dont-card">
+                    <h4>❌ Don't</h4>
+                    <ul>
+                        <li>No <strong>all-caps</strong> on body text</li>
+                        <li>No <strong>bold</strong> on Dari/Pashto text</li>
+                        <li>No <strong>letter-spacing</strong> on Arabic script</li>
+                        <li>No <strong>justified</strong> RTL text</li>
+                        <li>No font sizes <strong>below 12px</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blockquote example -->
+        <section class="mt-32" aria-labelledby="blockquote-heading">
+            <h2 class="section-heading" id="blockquote-heading">Blockquote &amp; Spacing</h2>
+            <blockquote id="blockquoteText">
+                <p class="t-body">"Roshan means light in Dari and Pashto. Our name reflects our mission: to bring the light of knowledge to every student, regardless of circumstance."</p>
+            </blockquote>
+            <p class="t-body-s text-secondary mt-16">Paragraphs have 16px spacing after them. Headings have 8px after. Section gaps use 32px. List items use 8px bottom margin. All spacing follows the 8px grid.</p>
+        </section>
+    </main>
+
+    <script>
+        (function() {
+            const body = document.body;
+            const html = document.documentElement;
+
+            // ── Content strings for all languages ──
+            const content = {
+                english: {
+                    brand: 'Roshan',
+                    platformTitle: 'Roshan',
+                    welcomeMessage: 'You are here. That is the hardest part. Whatever your situation — whether you have a teacher or not, internet or not, money or not — Roshan is your tutor now. Ask anything. We will stay as long as you need.',
+                    masterParagraph: 'You asked: why does a plant need sunlight? Imagine a hungry child who cannot cook without fire. The plant is that child. Sunlight is the fire. Without it, the plant cannot make its own food. That process is called photosynthesis. Do you want me to show you a drawing?',
+                    heraldButton: 'You have completed 5 lessons. Well done.',
+                    companionMsg: 'That answer is not correct. Here is why — and you can try again.',
+                    whisperMeta: 'Last updated 2 min ago',
+                    echoBadge: 'Beta',
+                    voiceIndicator: 'The Voice',
+                    blockquoteText: '"Roshan means light in Dari and Pashto. Our name reflects our mission: to bring the light of knowledge to every student, regardless of circumstance."',
+                    previewHeading: 'Live Preview',
+                    scaleHeading: 'Typography Scale',
+                    dosdontsHeading: 'Do\'s & Don\'ts',
+                    blockquoteHeading: 'Blockquote & Spacing',
+                    langCode: 'en',
+                    dir: 'ltr',
+                },
+                dari: {
+                    brand: 'روشن',
+                    platformTitle: 'روشن',
+                    welcomeMessage: 'شما اینجا هستید. این سخت\u200cترین بخش بود. مهم نیست معلم دارید یا نه، اینترنت دارید یا نه، پول دارید یا نه – روشن اکنون معلم شماست. هر چیزی بپرسید. تا هر زمان که نیاز داشته باشید می\u200cمانیم.',
+                    masterParagraph: 'شما پرسیدید: چرا گیاه به نور خورشید نیاز دارد؟ تصور کنید یک کودک گرسنه که بدون آتش نمی\u200cتواند غذا بپزد. گیاه آن کودک است. نور خورشید آتش است. بدون آن، گیاه نمی\u200cتواند غذای خود را بسازد. آن فرآیند «نورساخت» نام دارد. می\u200cخواهید یک نقاشی برایتان نشان دهم؟',
+                    heraldButton: 'شما ۵ درس را تکمیل کرده\u200cاید. آفرین.',
+                    companionMsg: 'آن پاسخ درست نیست. این دلیل آن است — و می\u200cتوانید دوباره تلاش کنید.',
+                    whisperMeta: 'آخرین بروزرسانی ۲ دقیقه پیش',
+                    echoBadge: 'بتا',
+                    voiceIndicator: 'صدا',
+                    blockquoteText: '«روشن در دری و پشتو به معنای نور است. نام ما بازتاب مأموریت ماست: آوردن نور دانش به هر دانش\u200cآموز، بدون توجه به شرایط.»',
+                    previewHeading: 'پیش\u200cنمایش زنده',
+                    scaleHeading: 'مقیاس تایپوگرافی',
+                    dosdontsHeading: 'بایدها و نبایدها',
+                    blockquoteHeading: 'نقل\u200cقول و فاصله\u200cگذاری',
+                    langCode: 'prs',
+                    dir: 'rtl',
+                },
+                pashto: {
+                    brand: 'روشن',
+                    platformTitle: 'روشن',
+                    welcomeMessage: 'تاسو دلته یاست. دا تر ټولو سخته برخه وه. مهمه نده چې تاسو ښوونکی لرئ یا نه، انټرنیټ لرئ یا نه، پیسې لرئ یا نه – روشن اوس ستاسو ښوونکی دی. هر څه وپوښتئ. دومره وخت پاتې کېږو څومره چې تاسو اړتیا لرئ.',
+                    masterParagraph: 'تاسو وپوښتل: ولې بوټي لمر ته اړتیا لري؟ یو وږی ماشوم تصور کړئ چې پرته له اور نه خواړه نه شي پخولی. بوټی هغه ماشوم دی. لمر اور دی. پرته له دې، بوټی خپل خواړه نه شي جوړولی. هغه پروسه «فوټوسنتیز» نومیږي. ایا غواړئ تاسو ته یو انځور وښیم؟',
+                    heraldButton: 'تاسو ۵ درسونه بشپړ کړي. ښه کار.',
+                    companionMsg: 'دا ځواب سم نه دی. دلته دلیل دی — او تاسو بیا هڅه کولی شئ.',
+                    whisperMeta: 'وروستی تازه ۲ دقیقې وړاندې',
+                    echoBadge: 'بیټا',
+                    voiceIndicator: 'غږ',
+                    blockquoteText: '«روشن په دري او پښتو کې د رڼا معنی لري. زموږ نوم زموږ ماموریت منعکس کوي: هر زده\u200cکوونکي ته د پوهې رڼا راوړل، پرته له کوم شرط.»',
+                    previewHeading: 'ژوندی مخکتنه',
+                    scaleHeading: 'د ټایپوګرافۍ کچه',
+                    dosdontsHeading: 'بایدونه او نبایدونه',
+                    blockquoteHeading: 'نقل قول او واټن',
+                    langCode: 'ps',
+                    dir: 'rtl',
+                },
+            };
+
+            // ── Voice to typography mapping ──
+            const voiceMapping = {
+                call: {
+                    className: 't-d2 voice-call',
+                    indicator: { english: 'The Call', dari: 'فراخوان', pashto: 'غږ' },
+                },
+                hand: {
+                    className: 't-h3 voice-hand',
+                    indicator: { english: 'The Hand', dari: 'دست', pashto: 'لاس' },
+                },
+                voice: {
+                    className: 't-body voice-voice',
+                    indicator: { english: 'The Voice', dari: 'صدا', pashto: 'غږ' },
+                },
+                companion: {
+                    className: 't-body voice-companion',
+                    indicator: { english: 'The Companion', dari: 'همراه', pashto: 'ملګری' },
+                },
+                herald: {
+                    className: 't-body-l voice-herald',
+                    indicator: { english: 'The Herald', dari: 'منادی', pashto: 'اعلان\u200cکوونکی' },
+                },
+                whisper: {
+                    className: 't-body-s voice-whisper',
+                    indicator: { english: 'The Whisper', dari: 'نجوا', pashto: 'پچپچی' },
+                },
+                echo: {
+                    className: 't-small voice-echo',
+                    indicator: { english: 'The Echo', dari: 'پژواک', pashto: 'انعکاس' },
+                },
+            };
+
+            let currentLanguage = 'english';
+            let currentVoice = 'voice';
+
+            // ── DOM references ──
+            const brandName = document.getElementById('brandName');
+            const platformTitle = document.getElementById('platformTitle');
+            const welcomeMessage = document.getElementById('welcomeMessage');
+            const masterParagraph = document.getElementById('masterParagraph');
+            const heraldButton = document.getElementById('heraldButton');
+            const companionMsg = document.getElementById('companionMsg');
+            const whisperMeta = document.getElementById('whisperMeta');
+            const echoBadge = document.getElementById('echoBadge');
+            const voiceIndicator = document.getElementById('voiceIndicator');
+            const blockquoteText = document.getElementById('blockquoteText');
+            const previewHeading = document.getElementById('preview-heading');
+            const scaleHeading = document.getElementById('scale-heading');
+            const dosdontsHeading = document.getElementById('dosdonts-heading');
+            const blockquoteHeading = document.getElementById('blockquote-heading');
+            const previewCard = document.getElementById('previewCard');
+            const scaleGrid = document.getElementById('scaleGrid');
+
+            const langButtons = document.querySelectorAll('[data-lang]');
+            const voiceButtons = document.querySelectorAll('[data-voice]');
+
+            // ── Helper: wrap numbers in LTR spans for RTL ──
+            function wrapNumbersInLTR(str) {
+                return str.replace(/(\d+)/g, '<span class="ltr-num" dir="ltr">$1</span>');
+            }
+
+            // ── Update all text content ──
+            function updateAllText() {
+                const c = content[currentLanguage];
+                brandName.textContent = c.brand;
+                platformTitle.textContent = c.platformTitle;
+                welcomeMessage.textContent = c.welcomeMessage;
+                masterParagraph.textContent = c.masterParagraph;
+                companionMsg.textContent = c.companionMsg;
+                echoBadge.textContent = c.echoBadge;
+                previewHeading.textContent = c.previewHeading;
+                scaleHeading.textContent = c.scaleHeading;
+                dosdontsHeading.textContent = c.dosdontsHeading;
+                blockquoteHeading.textContent = c.blockquoteHeading;
+
+                // Herald button (contains number)
+                heraldButton.innerHTML = wrapNumbersInLTR(c.heraldButton);
+
+                // Whisper meta (contains number)
+                whisperMeta.innerHTML = wrapNumbersInLTR(c.whisperMeta);
+
+                // Blockquote
+                const bqP = blockquoteText.querySelector('p');
+                if (bqP) {
+                    bqP.textContent = c.blockquoteText;
+                } else {
+                    blockquoteText.innerHTML = '<p class="t-body">' + c.blockquoteText + '</p>';
+                }
+
+                // Voice indicator
+                voiceIndicator.textContent = voiceMapping[currentVoice].indicator[currentLanguage] || voiceMapping[
+                    currentVoice].indicator['english'];
+
+                // Update lang attributes
+                masterParagraph.setAttribute('lang', c.langCode);
+                html.setAttribute('lang', c.langCode);
+                html.setAttribute('dir', c.dir);
+
+                // Update body RTL class
+                if (c.dir === 'rtl') {
+                    body.classList.add('rtl');
+                } else {
+                    body.classList.remove('rtl');
+                }
+
+                // Update preview card direction
+                previewCard.setAttribute('dir', c.dir);
+
+                // Re-apply voice styling to master paragraph
+                applyVoiceStyling();
+            }
+
+            // ── Apply voice styling to master paragraph ──
+            function applyVoiceStyling() {
+                const vm = voiceMapping[currentVoice];
+                // Remove all voice classes and typography classes first
+                const allTypoClasses = [
+                    't-d1', 't-d2', 't-h1', 't-h2', 't-h3',
+                    't-body-l', 't-body', 't-body-s', 't-caption', 't-small', 't-mono',
+                    'voice-call', 'voice-hand', 'voice-voice', 'voice-companion',
+                    'voice-herald', 'voice-whisper', 'voice-echo'
+                ];
+                masterParagraph.classList.remove(...allTypoClasses);
+                // Add the voice's classes
+                const classes = vm.className.split(' ');
+                masterParagraph.classList.add(...classes);
+
+                // Update indicator
+                voiceIndicator.textContent = vm.indicator[currentLanguage] || vm.indicator['english'];
+
+                // Update preview card data attribute
+                previewCard.setAttribute('data-voice', currentVoice);
+            }
+
+            // ── Build typography scale grid ──
+            function buildScaleGrid() {
+                const scales = [
+                    { level: 'D1', voice: 'The Call', desktop: '64px / 1.2 / 600 / -0.02em', mobile: '48px / 1.2',
+                        cls: 't-d1', sample: 'Light of Knowledge' },
+                    { level: 'D2', voice: 'The Call', desktop: '48px / 1.2 / 600 / -0.01em', mobile: '36px / 1.2',
+                        cls: 't-d2', sample: 'Light of Knowledge' },
+                    { level: 'H1', voice: 'The Hand', desktop: '40px / 1.25 / 600 / -0.01em', mobile: '32px / 1.25',
+                        cls: 't-h1', sample: 'Section Title' },
+                    { level: 'H2', voice: 'The Hand', desktop: '32px / 1.3 / 600 / 0', mobile: '28px / 1.3',
+                    cls: 't-h2', sample: 'Card Title' },
+                    { level: 'H3', voice: 'The Hand', desktop: '28px / 1.35 / 500 / 0', mobile: '24px / 1.35',
+                    cls: 't-h3', sample: 'Subsection Title' },
+                    { level: 'Body-L', voice: 'The Voice', desktop: '20px / 1.5 / 400 / 0', mobile: '18px / 1.5',
+                        cls: 't-body-l', sample: 'Lesson explanation text.' },
+                    { level: 'Body', voice: 'The Voice', desktop: '18px / 1.5 / 400 / 0.01em', mobile: '16px / 1.5',
+                        cls: 't-body', sample: 'Standard body content.' },
+                    { level: 'Body-S', voice: 'The Whisper', desktop: '16px / 1.5 / 400 / 0.01em',
+                        mobile: '14px / 1.5', cls: 't-body-s', sample: 'Metadata and hints.' },
+                    { level: 'Caption', voice: 'The Whisper', desktop: '14px / 1.4 / 400 / 0.02em',
+                    mobile: '12px / 1.4', cls: 't-caption', sample: 'Image caption text.' },
+                    { level: 'Small', voice: 'The Echo', desktop: '12px / 1.3 / 400 / 0.02em', mobile: '11px / 1.3',
+                        cls: 't-small', sample: 'Badge label' },
+                    { level: 'Mono', voice: '—', desktop: '16px / 1.5 / 400 / 0', mobile: '14px / 1.5', cls: 't-mono',
+                        sample: 'code snippet' },
+                ];
+
+                scaleGrid.innerHTML = '';
+                scales.forEach(s => {
+                    const card = document.createElement('div');
+                    card.className = 'scale-card';
+                    card.innerHTML = `
+                <span class="level-name">${s.level}</span>
+                <span class="voice-tag">${s.voice}</span>
+                <div class="specs">
+                  <div>Desktop: ${s.desktop}</div>
+                  <div>Mobile: ${s.mobile}</div>
+                </div>
+                <div class="sample ${s.cls}" style="color:var(--color-body);">${s.sample}</div>
+              `;
+                    scaleGrid.appendChild(card);
+                });
+            }
+
+            // ── Event: Language switch ──
+            langButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const lang = btn.getAttribute('data-lang');
+                    if (lang === currentLanguage) return;
+                    currentLanguage = lang;
+                    langButtons.forEach(b => {
+                        b.classList.remove('active');
+                        b.setAttribute('aria-pressed', 'false');
+                    });
+                    btn.classList.add('active');
+                    btn.setAttribute('aria-pressed', 'true');
+                    updateAllText();
+                    buildScaleGrid();
+                });
+            });
+
+            // ── Event: Voice switch ──
+            voiceButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const voice = btn.getAttribute('data-voice');
+                    if (voice === currentVoice) return;
+                    currentVoice = voice;
+                    voiceButtons.forEach(b => {
+                        b.classList.remove('active');
+                        b.setAttribute('aria-pressed', 'false');
+                    });
+                    btn.classList.add('active');
+                    btn.setAttribute('aria-pressed', 'true');
+                    applyVoiceStyling();
+                });
+            });
+
+            // ── Initialize ──
+            function init() {
+                buildScaleGrid();
+                updateAllText();
+                applyVoiceStyling();
+                // Set initial active voice button
+                const activeVoiceBtn = document.querySelector('[data-voice="voice"]');
+                if (activeVoiceBtn) {
+                    activeVoiceBtn.classList.add('active');
+                    activeVoiceBtn.setAttribute('aria-pressed', 'true');
+                }
+                const activeLangBtn = document.querySelector('[data-lang="english"]');
+                if (activeLangBtn) {
+                    activeLangBtn.classList.add('active');
+                    activeLangBtn.setAttribute('aria-pressed', 'true');
+                }
+            }
+
+            init();
+        })();
+    </script>
+</body>
+</html>
